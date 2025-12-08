@@ -12,6 +12,6 @@ fun main() {
     println("What's the actual password to open the door? "
             + sum)
 
-//    println("What is the real sum of all of the calibration values? "
-//            + secretEntrance.realCalibrationValuesSum())
+    println("Using password method 0x434C49434B, what is the password to open the door? "
+            + secretEntrance.getCorrectPassword())
 }
