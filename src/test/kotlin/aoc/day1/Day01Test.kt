@@ -2,7 +2,7 @@ package aoc.day1
 
 import org.junit.Assert
 import org.junit.Test
-import readInput
+import aoc.readInput
 
 class Day01Test {
 
@@ -14,8 +14,8 @@ class Day01Test {
 
     @Test
     fun `Using password method 0x434C49434B, what is the password to open the door?`() {
-        val secretEntrance = SecretEntrance(readInput("test/kotlin/resources/Day01Part2.input"))
-        Assert.assertEquals(33, secretEntrance.getCorrectPassword())
+        val secretEntrance = SecretEntrance(readInput("test/kotlin/resources/Day01.input"))
+        Assert.assertEquals(6, secretEntrance.getCorrectPassword())
     }
 
 }

@@ -1,5 +1,6 @@
 package aoc.day1
 
+import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlin.time.Duration.Companion.nanoseconds
 
@@ -31,19 +32,22 @@ class SecretEntrance(private var rotations: List<String>) {
         rotations.forEach {
                 value ->
             val rotation = value.drop(1).toInt()
-            val isZero = index == 0
+            val newPosition = index - rotation
 
             if (value[0] == 'L') {
-                countZeros += (rotation / 100)
+                countZeros += if (index != 0) {
+                    (if (newPosition <= 0) 1 else 0) + abs(newPosition) / 100
+                } else {
+                    abs(newPosition) / 100
+                }
+
                 index -= rotation
-                if (index < 0 && !isZero) countZeros++
             } else {
                 index += rotation
-                if (index > 100) countZeros += (index / 100)
+                countZeros += index / 100
             }
 
             index = Math.floorMod(index, 100)
-            if (index == 0) countZeros++
         }
         return countZeros
     }

@@ -1,6 +1,6 @@
 package aoc.day1
 
-import readInput
+import aoc.readInput
 
 /*
 --- Day 1: Trebuchet ---
